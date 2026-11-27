@@ -22,10 +22,12 @@
       --accent-dark: #1d4ed8;
       --soft-blue: #eff6ff;
       --soft-border: #bfdbfe;
-      --success: #047857;
       --danger: #b91c1c;
       --danger-soft: #fef2f2;
       --danger-border: #fecaca;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
       --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
       --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.07);
     }
@@ -39,7 +41,7 @@
       min-height: 100vh;
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       background:
         radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16), transparent 36%),
         radial-gradient(circle at 88% 15%, rgba(30, 58, 138, 0.14), transparent 38%),
@@ -58,7 +60,7 @@
     .auth-shell {
       width: 100%;
       max-width: 960px;
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.94);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.7);
       border-radius: 20px;
@@ -421,7 +423,6 @@
       color: var(--muted);
     }
 
-    /* Sub-tabs inside Main ERP Tab */
     .sub-tabs-grid {
       margin-top: 18px;
       display: grid;
@@ -503,13 +504,6 @@
       max-width: 680px;
     }
 
-    .selected-url {
-      margin-top: 8px;
-      font-size: 12px;
-      color: #334155;
-      font-weight: 600;
-    }
-
     .launch-btn {
       display: inline-flex;
       align-items: center;
@@ -531,30 +525,57 @@
       transform: translateY(-1px);
     }
 
-    .overview-grid {
+    .warning-banner {
+      margin-top: 16px;
+      background: var(--warn-bg);
+      border: 1.5px solid var(--warn-border);
+      border-left: 5px solid #d97706;
+      border-radius: 12px;
+      padding: 16px 18px;
+      color: var(--warn-text);
+      font-size: 13px;
+    }
+
+    .warning-banner strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 4px;
+      color: #78350f;
+    }
+
+    .manual-grid {
       margin-top: 16px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 14px;
     }
 
-    .overview-box {
+    .manual-box {
       background: var(--surface-soft);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 16px;
     }
 
-    .overview-box strong {
+    .manual-box strong {
       display: block;
       font-size: 14px;
       color: var(--primary);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
 
-    .overview-box span {
-      font-size: 12.5px;
+    .manual-box p, .manual-box ul {
+      margin: 0;
+      font-size: 12.8px;
       color: var(--muted);
+    }
+
+    .manual-box ul {
+      padding-left: 18px;
+    }
+
+    .manual-box li {
+      margin-bottom: 5px;
     }
 
     .portal-footer {
@@ -600,7 +621,7 @@
             </div>
             <div class="highlight-item">
               <strong>Laboratory Report Verification</strong>
-              Shodesh Chemical Industries — Verify original PDFs by Report No &amp; Lab ID
+              Shodesh Chemical Industries — Authentic report lookup by Report No &amp; Lab ID
             </div>
             <div class="highlight-item">
               <strong>Test Report Generator</strong>
@@ -659,17 +680,17 @@
       <button type="button" id="mainTabErp" class="main-tab-btn active" onclick="switchMainTab('erp')">
         ERP &amp; Operations Workspace
       </button>
-      <button type="button" id="mainTabOverview" class="main-tab-btn" onclick="switchMainTab('overview')">
-        Portal Guidelines
+      <button type="button" id="mainTabManual" class="main-tab-btn" onclick="switchMainTab('manual')">
+        User Manual &amp; Warnings
       </button>
     </nav>
 
-    <!-- MAIN TAB: ERP & OPERATIONS WORKSPACE (CONTAINS SUB-TABS FOR THE 3 LINKS) -->
+    <!-- MAIN TAB: ERP & OPERATIONS WORKSPACE -->
     <section id="erpSection" class="workspace-card">
       <div class="workspace-top">
         <div>
           <h2>ERP &amp; Operations Modules</h2>
-          <p>Click any module tab below to open its direct link for Shodesh Chemical Industries.</p>
+          <p>Click any module tab below to open the corresponding workspace for Shodesh Chemical Industries.</p>
         </div>
       </div>
 
@@ -706,7 +727,6 @@
           <p class="selected-desc" id="modDesc">
             Manage daily, monthly, and individual attendance reports, employee directory (Permanent &amp; Probation with auto LOS), and office staff contacts.
           </p>
-          <div class="selected-url" id="modUrlText">Destination: https://attendance.ibrachem.com</div>
         </div>
 
         <a id="modLaunchBtn" class="launch-btn" href="https://attendance.ibrachem.com">
@@ -715,27 +735,46 @@
       </div>
     </section>
 
-    <!-- SECONDARY TAB: OVERVIEW -->
-    <section id="overviewSection" class="workspace-card" style="display:none;">
+    <!-- SECOND TAB: USER MANUAL & WARNINGS -->
+    <section id="manualSection" class="workspace-card" style="display:none;">
       <div class="workspace-top">
         <div>
-          <h2>Portal Structure &amp; Security</h2>
-          <p>Overview of how the Shodesh Chemical Industries operational modules are organized.</p>
+          <h2>User Manual &amp; Operational Warnings</h2>
+          <p>Mandatory usage instructions, data handling rules, and security notices for Shodesh Chemical Industries.</p>
         </div>
       </div>
 
-      <div class="overview-grid">
-        <div class="overview-box">
-          <strong>1. Attendance &amp; HR</strong>
-          <span>Shodesh Chemical Industries — https://attendance.ibrachem.com</span>
+      <div class="warning-banner">
+        <strong>⚠️ IMPORTANT CONFIDENTIALITY &amp; DATA SECURITY WARNING</strong>
+        This portal is strictly for authorized operational use at Shodesh Chemical Industries. Do not share your Login ID or Password with unauthorized persons, do not leave an unlocked screen unattended on shared devices, and always verify test report numbers, sample identities, and attendance entries carefully before official submission or printing.
+      </div>
+
+      <div class="manual-grid">
+        <div class="manual-box">
+          <strong>1. How to Use the Workspace</strong>
+          <ul>
+            <li>Sign in using your authorized Login ID and Password.</li>
+            <li>Open <strong>ERP &amp; Operations Workspace</strong> and select a module tab (<strong>Attendance &amp; HR</strong>, <strong>Report Verification</strong>, or <strong>Test Report Generator</strong>).</li>
+            <li>Click the open button to launch the selected module directly.</li>
+          </ul>
         </div>
-        <div class="overview-box">
-          <strong>2. Report Verification</strong>
-          <span>Shodesh Chemical Industries — https://verify.ibrachem.com</span>
+
+        <div class="manual-box">
+          <strong>2. Quality &amp; Attendance Accuracy</strong>
+          <ul>
+            <li>Check dates, employee IDs, shift timings, and absent/late remarks before saving or exporting attendance sheets.</li>
+            <li>Confirm Report Number and Lab ID accuracy when generating or verifying laboratory test reports.</li>
+            <li>Keep regular backups of important local browser data so work is not lost across device changes.</li>
+          </ul>
         </div>
-        <div class="overview-box">
-          <strong>3. Test Report Generator</strong>
-          <span>Shodesh Chemical Industries — https://report-generator.ibrachem.com</span>
+
+        <div class="manual-box">
+          <strong>3. Session &amp; Device Safety</strong>
+          <ul>
+            <li>Always click <strong>🔒 Lock Portal</strong> when stepping away from your phone or computer.</li>
+            <li>Use trusted browsers and avoid saving sensitive passwords on public or unverified devices.</li>
+            <li>Report any unauthorized access or data discrepancy immediately to the responsible authority.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -746,10 +785,9 @@
   </main>
 
   <script>
-    // Change these credentials as needed before committing to GitHub
     const PORTAL_CREDENTIALS = {
-      loginId: "SHODESH-CHEMICALS",
-      password: "SCI541"
+      loginId: "IBRAHIM @ 1234",
+      password: "IBRAHIM @ 1234"
     };
 
     const SESSION_KEY = "shodesh_portal_unlocked_v1";
@@ -757,13 +795,13 @@
     const MODULES_INFO = {
       attendance: {
         title: "Attendance & HR",
-        desc: "Process daily and monthly attendance sheets, check individual monthly attendance, manage Permanent & Probation staff with automatic LOS, and maintain the 25 office staff contact list.",
+        desc: "Manage daily, monthly, and individual attendance reports, employee directory (Permanent & Probation with auto LOS), and office staff contacts.",
         url: "https://attendance.ibrachem.com",
         btnLabel: "Open Attendance & HR →"
       },
       verify: {
         title: "Report Verification",
-        desc: "Verify laboratory test reports and fetch the original PDF document using Report Number and Lab ID.",
+        desc: "Verify laboratory test reports and retrieve original report documents using Report Number and Lab ID.",
         url: "https://verify.ibrachem.com",
         btnLabel: "Open Report Verification →"
       },
@@ -808,9 +846,9 @@
     function switchMainTab(tabName) {
       const isErp = tabName === "erp";
       document.getElementById("mainTabErp").classList.toggle("active", isErp);
-      document.getElementById("mainTabOverview").classList.toggle("active", !isErp);
+      document.getElementById("mainTabManual").classList.toggle("active", !isErp);
       document.getElementById("erpSection").style.display = isErp ? "block" : "none";
-      document.getElementById("overviewSection").style.display = isErp ? "none" : "block";
+      document.getElementById("manualSection").style.display = isErp ? "none" : "block";
     }
 
     function selectModule(key) {
@@ -823,7 +861,6 @@
 
       document.getElementById("modTitle").textContent = mod.title;
       document.getElementById("modDesc").textContent = mod.desc;
-      document.getElementById("modUrlText").textContent = `Destination: ${mod.url}`;
 
       const launchBtn = document.getElementById("modLaunchBtn");
       launchBtn.href = mod.url;
