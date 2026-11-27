@@ -3,288 +3,839 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shodesh Chemical Industries — Operations & ERP Portal</title>
+  <title>Shodesh Chemical Industries — Secure ERP & Operations Portal</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #eef2f7;
+      --bg-1: #eff6ff;
+      --bg-2: #e2e8f0;
       --surface: #ffffff;
       --surface-soft: #f8fafc;
       --text: #0f172a;
       --muted: #475569;
       --border: #cbd5e1;
+      --navy: #172554;
       --primary: #1e3a8a;
-      --primary-hover: #172554;
-      --accent: #1d4ed8;
-      --accent-soft: #eff6ff;
-      --accent-border: #bfdbfe;
+      --accent: #2563eb;
+      --accent-dark: #1d4ed8;
+      --soft-blue: #eff6ff;
+      --soft-border: #bfdbfe;
+      --success: #047857;
+      --danger: #b91c1c;
+      --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.12);
+      --shadow-md: 0 10px 25px rgba(15, 23, 42, 0.07);
     }
+
     * {
       box-sizing: border-box;
     }
+
     body {
       margin: 0;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
-      background: linear-gradient(180deg, #dbeafe 0%, var(--bg) 260px);
-      color: var(--text);
-      line-height: 1.5;
       min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      color: var(--text);
+      line-height: 1.55;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(37, 99, 235, 0.16), transparent 36%),
+        radial-gradient(circle at 88% 15%, rgba(30, 58, 138, 0.14), transparent 38%),
+        linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
     }
-    .container {
-      max-width: 1120px;
+
+    /* ---------------- LOCK / LOGIN SCREEN ---------------- */
+    #authGate {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 960px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.7);
+      border-radius: 20px;
+      box-shadow: var(--shadow-lg);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+    }
+
+    .auth-visual {
+      background: linear-gradient(155deg, var(--navy) 0%, var(--primary) 55%, var(--accent-dark) 100%);
+      color: #ffffff;
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-visual::after {
+      content: "";
+      position: absolute;
+      width: 240px;
+      height: 240px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.06);
+      right: -70px;
+      bottom: -70px;
+    }
+
+    .visual-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      width: fit-content;
+    }
+
+    .visual-logo-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .visual-logo {
+      width: 58px;
+      height: 58px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      object-fit: contain;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.18);
+    }
+
+    .auth-visual h2 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 800;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+
+    .auth-visual p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .feature-highlights {
+      margin-top: 26px;
+      display: grid;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .highlight-item {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 11px;
+      padding: 10px 13px;
+      font-size: 12.5px;
+      color: #f8fafc;
+    }
+
+    .highlight-item strong {
+      display: block;
+      font-size: 13px;
+      color: #ffffff;
+      margin-bottom: 1px;
+    }
+
+    .visual-foot {
+      margin-top: 24px;
+      font-size: 11.5px;
+      color: rgba(255, 255, 255, 0.72);
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-form-pane {
+      padding: 36px 32px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      background: #ffffff;
+    }
+
+    .auth-form-pane h3 {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .auth-sub {
+      margin: 6px 0 22px;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .field-group {
+      margin-bottom: 15px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field-group input {
+      width: 100%;
+      padding: 11px 14px;
+      font-size: 13.5px;
+      font-family: inherit;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface-soft);
+      color: var(--text);
+      transition: all 0.15s;
+    }
+
+    .field-group input:focus {
+      outline: none;
+      background: #ffffff;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+    }
+
+    .login-btn {
+      width: 100%;
+      margin-top: 6px;
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.25);
+      transition: transform 0.12s, filter 0.15s;
+    }
+
+    .login-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .login-btn:active {
+      transform: translateY(0);
+    }
+
+    .auth-error {
+      display: none;
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      background: var(--danger-soft);
+      border: 1px solid var(--danger-border);
+      color: var(--danger);
+      font-size: 12.5px;
+      font-weight: 600;
+    }
+
+    /* ---------------- MAIN PORTAL (AFTER LOGIN) ---------------- */
+    #mainPortal {
+      display: none;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 28px 18px 48px;
+      padding: 26px 18px 52px;
     }
-    .header-card {
+
+    .hero-banner {
+      background: linear-gradient(120deg, var(--navy) 0%, var(--primary) 58%, var(--accent-dark) 100%);
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 26px 28px;
+      box-shadow: var(--shadow-lg);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .hero-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .hero-logo {
+      width: 64px;
+      height: 64px;
+      border-radius: 12px;
+      background: #ffffff;
+      padding: 6px;
+      object-fit: contain;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 3px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 6px;
+    }
+
+    .hero-banner h1 {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-banner p {
+      margin: 4px 0 0;
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .session-chip {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .lock-btn {
+      background: #ffffff;
+      color: var(--navy);
+      border: none;
+      padding: 9px 15px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s, transform 0.1s;
+    }
+
+    .lock-btn:hover {
+      background: #eff6ff;
+      transform: translateY(-1px);
+    }
+
+    .main-tab-bar {
+      margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--primary);
       border-radius: 14px;
-      padding: 22px 26px;
-      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      padding: 10px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .main-tab-btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      border: 1.5px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 13.5px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .main-tab-btn:hover {
+      background: var(--surface-soft);
+      color: var(--primary);
+    }
+
+    .main-tab-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      box-shadow: 0 6px 14px rgba(30, 58, 138, 0.22);
+    }
+
+    .workspace-card {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px 26px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .workspace-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .workspace-top h2 {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .workspace-top p {
+      margin: 3px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    /* Sub-tabs inside Main ERP Tab */
+    .sub-tabs-grid {
+      margin-top: 18px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .sub-tab-card {
+      text-align: left;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 13px;
+      padding: 15px 17px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.16s ease;
+    }
+
+    .sub-tab-card:hover {
+      border-color: var(--accent);
+      background: var(--soft-blue);
+      transform: translateY(-2px);
+    }
+
+    .sub-tab-card.active {
+      background: linear-gradient(145deg, #eff6ff 0%, #dbeafe 100%);
+      border-color: var(--primary);
+      box-shadow: 0 8px 18px rgba(30, 58, 138, 0.12);
+    }
+
+    .sub-tab-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .sub-tab-org {
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .selected-panel {
+      margin-top: 20px;
+      background: linear-gradient(180deg, #f8fafc 0%, #eff6ff 100%);
+      border: 1.5px solid var(--soft-border);
+      border-radius: 14px;
+      padding: 20px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 16px;
     }
-    .brand-wrap {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
-    .brand-logo {
-      width: 62px;
-      height: 62px;
-      object-fit: contain;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface-soft);
-      padding: 6px;
-    }
-    .portal-tag {
-      display: inline-block;
-      background: var(--accent-soft);
-      color: var(--primary);
-      border: 1px solid var(--accent-border);
-      font-size: 11.5px;
-      font-weight: 700;
-      padding: 3px 10px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-      letter-spacing: 0.02em;
-    }
-    h1 {
+
+    .selected-title {
       margin: 0;
-      font-size: 22px;
-      font-weight: 700;
-      color: var(--primary);
-      letter-spacing: -0.02em;
-    }
-    .subtitle {
-      margin: 4px 0 0;
-      font-size: 13.5px;
-      color: var(--muted);
-    }
-    .top-nav {
-      margin-top: 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 12px;
-    }
-    .tab-link {
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      text-decoration: none;
-      background: var(--surface-soft);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      padding: 14px 16px;
-      transition: all 0.18s ease;
-    }
-    .tab-link:hover {
-      background: var(--accent-soft);
-      border-color: var(--accent);
-      transform: translateY(-2px);
-      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.1);
-    }
-    .tab-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--primary);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-    .tab-org {
-      margin-top: 4px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--muted);
-    }
-    .arrow {
-      font-size: 15px;
-      color: var(--accent);
-      font-weight: 700;
-    }
-    .section-card {
-      margin-top: 20px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 24px 26px;
-      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
-    }
-    h2 {
-      margin: 0 0 8px;
       font-size: 17px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .selected-org {
+      margin: 2px 0 6px;
+      font-size: 12.5px;
       font-weight: 700;
-      color: var(--text);
+      color: var(--accent-dark);
     }
-    .module-grid {
-      margin-top: 16px;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 16px;
-    }
-    .module-card {
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 12px;
-      padding: 18px;
-      background: #ffffff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .module-title {
-      margin: 0;
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--primary);
-    }
-    .module-org {
-      margin: 3px 0 10px;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-    }
-    .module-desc {
+
+    .selected-desc {
       margin: 0;
       font-size: 13px;
       color: var(--muted);
+      max-width: 680px;
     }
-    .module-url {
-      margin-top: 10px;
-      font-size: 11.5px;
-      color: #64748b;
-      word-break: break-all;
+
+    .selected-url {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #334155;
+      font-weight: 600;
     }
-    .btn-open {
+
+    .launch-btn {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 6px;
+      gap: 8px;
       text-decoration: none;
-      background: var(--primary);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
       color: #ffffff;
-      font-size: 13px;
-      font-weight: 600;
-      padding: 10px 14px;
-      border-radius: 8px;
-      transition: background 0.15s;
+      font-size: 13.5px;
+      font-weight: 700;
+      padding: 12px 20px;
+      border-radius: 10px;
+      box-shadow: 0 8px 18px rgba(37, 99, 235, 0.24);
+      transition: transform 0.12s, filter 0.15s;
+      white-space: nowrap;
     }
-    .btn-open:hover {
-      background: var(--primary-hover);
+
+    .launch-btn:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
     }
-    .footer-note {
+
+    .overview-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+
+    .overview-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .overview-box strong {
+      display: block;
+      font-size: 14px;
+      color: var(--primary);
+      margin-bottom: 4px;
+    }
+
+    .overview-box span {
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .portal-footer {
       margin-top: 24px;
       text-align: center;
       font-size: 12px;
       color: var(--muted);
     }
+
+    @media (max-width: 780px) {
+      .auth-shell {
+        grid-template-columns: 1fr;
+      }
+      .auth-visual {
+        padding: 26px 22px;
+      }
+      .auth-form-pane {
+        padding: 28px 22px;
+      }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header-card">
-      <div class="brand-wrap">
-        <img src="logo.png" alt="Shodesh Chemical Industries Logo" class="brand-logo" onerror="this.style.display='none'" />
+
+  <!-- PASSWORD PROTECTED ENTRY GATE -->
+  <section id="authGate" aria-label="Portal Authentication">
+    <div class="auth-shell">
+      <div class="auth-visual">
         <div>
-          <span class="portal-tag">OPERATIONS &amp; ERP PORTAL</span>
-          <h1>Shodesh Chemical Industries</h1>
-          <p class="subtitle">174/4 Muradpur, Bandar, Narayanganj — Centralized Operational Workspace</p>
+          <span class="visual-badge">RESTRICTED ACCESS • AUTHORIZED STAFF ONLY</span>
+          <div class="visual-logo-row">
+            <img src="logo.png" alt="Shodesh Chemical Industries" class="visual-logo" onerror="this.style.display='none'" />
+            <div>
+              <h2>Shodesh Chemical Industries</h2>
+              <p>174/4 Muradpur, Bandar, Narayanganj</p>
+            </div>
+          </div>
+
+          <div class="feature-highlights">
+            <div class="highlight-item">
+              <strong>Attendance &amp; HR Management</strong>
+              Shodesh Chemical Industries — Daily, Monthly &amp; Individual records
+            </div>
+            <div class="highlight-item">
+              <strong>Laboratory Report Verification</strong>
+              Shodesh Chemical Industries — Verify original PDFs by Report No &amp; Lab ID
+            </div>
+            <div class="highlight-item">
+              <strong>Test Report Generator</strong>
+              Shodesh Chemical Industries — Structured chemical quality reports
+            </div>
+          </div>
+        </div>
+
+        <div class="visual-foot">
+          Protected Operational Gateway • Sign in with your Login ID and Password to continue.
         </div>
       </div>
-    </div>
 
-    <!-- Top Navigation Tabs -->
-    <nav class="top-nav" aria-label="Main Portal Navigation">
-      <a class="tab-link" href="https://attendance.ibrachem.com">
-        <span class="tab-title">Attendance &amp; HR <span class="arrow">→</span></span>
-        <span class="tab-org">Shodesh Chemical Industries</span>
-      </a>
-      <a class="tab-link" href="https://verify.ibrachem.com">
-        <span class="tab-title">Report Verification <span class="arrow">→</span></span>
-        <span class="tab-org">Shodesh Chemical Industries</span>
-      </a>
-      <a class="tab-link" href="https://report-generator.ibrachem.com">
-        <span class="tab-title">Test Report Generator <span class="arrow">→</span></span>
-        <span class="tab-org">Shodesh Chemical Industries</span>
-      </a>
+      <div class="auth-form-pane">
+        <h3>Portal Login</h3>
+        <p class="auth-sub">Enter your Login ID and Password to unlock the Shodesh Chemical Industries workspace.</p>
+
+        <form id="loginForm" onsubmit="handleLogin(event)">
+          <div class="field-group">
+            <label for="loginIdInput">Login ID</label>
+            <input type="text" id="loginIdInput" autocomplete="username" placeholder="Enter Login ID" required />
+          </div>
+
+          <div class="field-group">
+            <label for="passwordInput">Password</label>
+            <input type="password" id="passwordInput" autocomplete="current-password" placeholder="Enter Password" required />
+          </div>
+
+          <button type="submit" class="login-btn">Unlock &amp; Enter Portal →</button>
+          <div id="authError" class="auth-error">Invalid Login ID or Password. Please try again.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- AUTHENTICATED MAIN PORTAL -->
+  <main id="mainPortal" aria-label="Shodesh Chemical Industries Portal">
+    <header class="hero-banner">
+      <div class="hero-left">
+        <img src="logo.png" alt="Shodesh Chemical Industries Logo" class="hero-logo" onerror="this.style.display='none'" />
+        <div>
+          <span class="hero-kicker">SHODESH CHEMICAL INDUSTRIES • ERP &amp; OPERATIONS</span>
+          <h1>Shodesh Chemical Industries</h1>
+          <p>Centralized Operations Portal — Select the main workspace tab to access your tools</p>
+        </div>
+      </div>
+
+      <div class="hero-actions">
+        <div class="session-chip" id="activeUserLabel">Signed in</div>
+        <button type="button" class="lock-btn" onclick="lockPortal()">🔒 Lock Portal</button>
+      </div>
+    </header>
+
+    <!-- Primary Top Tab -->
+    <nav class="main-tab-bar" aria-label="Primary Workspace Tabs">
+      <button type="button" id="mainTabErp" class="main-tab-btn active" onclick="switchMainTab('erp')">
+        ERP &amp; Operations Workspace
+      </button>
+      <button type="button" id="mainTabOverview" class="main-tab-btn" onclick="switchMainTab('overview')">
+        Portal Guidelines
+      </button>
     </nav>
 
-    <!-- Quick Access Module Cards -->
-    <section class="section-card">
-      <h2>Quick Access Modules</h2>
-      <p class="subtitle">Select any operational module below to launch the dedicated application directly.</p>
+    <!-- MAIN TAB: ERP & OPERATIONS WORKSPACE (CONTAINS SUB-TABS FOR THE 3 LINKS) -->
+    <section id="erpSection" class="workspace-card">
+      <div class="workspace-top">
+        <div>
+          <h2>ERP &amp; Operations Modules</h2>
+          <p>Click any module tab below to open its direct link for Shodesh Chemical Industries.</p>
+        </div>
+      </div>
 
-      <div class="module-grid">
-        <div class="module-card">
-          <div>
-            <h3 class="module-title">Attendance &amp; HR</h3>
-            <div class="module-org">Shodesh Chemical Industries</div>
-            <p class="module-desc">Daily &amp; monthly attendance processing, individual attendance tracking, employee directory (Permanent &amp; Probation with auto LOS), and office staff contacts.</p>
-            <div class="module-url">https://attendance.ibrachem.com</div>
+      <div class="sub-tabs-grid" role="tablist" aria-label="Operational Sub-Tabs">
+        <button type="button" id="subTabAttendance" class="sub-tab-card active" onclick="selectModule('attendance')">
+          <div class="sub-tab-head">
+            <span>Attendance &amp; HR</span>
+            <span>→</span>
           </div>
-          <a class="btn-open" href="https://attendance.ibrachem.com">Open Attendance &amp; HR</a>
+          <div class="sub-tab-org">Shodesh Chemical Industries</div>
+        </button>
+
+        <button type="button" id="subTabVerify" class="sub-tab-card" onclick="selectModule('verify')">
+          <div class="sub-tab-head">
+            <span>Report Verification</span>
+            <span>→</span>
+          </div>
+          <div class="sub-tab-org">Shodesh Chemical Industries</div>
+        </button>
+
+        <button type="button" id="subTabGenerator" class="sub-tab-card" onclick="selectModule('generator')">
+          <div class="sub-tab-head">
+            <span>Test Report Generator</span>
+            <span>→</span>
+          </div>
+          <div class="sub-tab-org">Shodesh Chemical Industries</div>
+        </button>
+      </div>
+
+      <div class="selected-panel" id="selectedModulePanel">
+        <div>
+          <h3 class="selected-title" id="modTitle">Attendance &amp; HR</h3>
+          <div class="selected-org">Shodesh Chemical Industries</div>
+          <p class="selected-desc" id="modDesc">
+            Manage daily, monthly, and individual attendance reports, employee directory (Permanent &amp; Probation with auto LOS), and office staff contacts.
+          </p>
+          <div class="selected-url" id="modUrlText">Destination: https://attendance.ibrachem.com</div>
         </div>
 
-        <div class="module-card">
-          <div>
-            <h3 class="module-title">Report Verification</h3>
-            <div class="module-org">Shodesh Chemical Industries</div>
-            <p class="module-desc">Verify laboratory test reports and retrieve original PDF documents using Report Number and Lab ID.</p>
-            <div class="module-url">https://verify.ibrachem.com</div>
-          </div>
-          <a class="btn-open" href="https://verify.ibrachem.com">Open Report Verification</a>
-        </div>
+        <a id="modLaunchBtn" class="launch-btn" href="https://attendance.ibrachem.com">
+          Open Attendance &amp; HR →
+        </a>
+      </div>
+    </section>
 
-        <div class="module-card">
-          <div>
-            <h3 class="module-title">Test Report Generator</h3>
-            <div class="module-org">Shodesh Chemical Industries</div>
-            <p class="module-desc">Generate structured laboratory test reports and quality control documentation for chemical testing.</p>
-            <div class="module-url">https://report-generator.ibrachem.com</div>
-          </div>
-          <a class="btn-open" href="https://report-generator.ibrachem.com">Open Test Report Generator</a>
+    <!-- SECONDARY TAB: OVERVIEW -->
+    <section id="overviewSection" class="workspace-card" style="display:none;">
+      <div class="workspace-top">
+        <div>
+          <h2>Portal Structure &amp; Security</h2>
+          <p>Overview of how the Shodesh Chemical Industries operational modules are organized.</p>
+        </div>
+      </div>
+
+      <div class="overview-grid">
+        <div class="overview-box">
+          <strong>1. Attendance &amp; HR</strong>
+          <span>Shodesh Chemical Industries — https://attendance.ibrachem.com</span>
+        </div>
+        <div class="overview-box">
+          <strong>2. Report Verification</strong>
+          <span>Shodesh Chemical Industries — https://verify.ibrachem.com</span>
+        </div>
+        <div class="overview-box">
+          <strong>3. Test Report Generator</strong>
+          <span>Shodesh Chemical Industries — https://report-generator.ibrachem.com</span>
         </div>
       </div>
     </section>
 
-    <div class="footer-note">
-      Shodesh Chemical Industries — Operational Portal Gateway
-    </div>
-  </div>
+    <footer class="portal-footer">
+      Shodesh Chemical Industries — Protected Operational Gateway
+    </footer>
+  </main>
+
+  <script>
+    // Change these credentials as needed before committing to GitHub
+    const PORTAL_CREDENTIALS = {
+      loginId: "SHODESH-CHEMICALS",
+      password: "SCI541"
+    };
+
+    const SESSION_KEY = "shodesh_portal_unlocked_v1";
+
+    const MODULES_INFO = {
+      attendance: {
+        title: "Attendance & HR",
+        desc: "Process daily and monthly attendance sheets, check individual monthly attendance, manage Permanent & Probation staff with automatic LOS, and maintain the 25 office staff contact list.",
+        url: "https://attendance.ibrachem.com",
+        btnLabel: "Open Attendance & HR →"
+      },
+      verify: {
+        title: "Report Verification",
+        desc: "Verify laboratory test reports and fetch the original PDF document using Report Number and Lab ID.",
+        url: "https://verify.ibrachem.com",
+        btnLabel: "Open Report Verification →"
+      },
+      generator: {
+        title: "Test Report Generator",
+        desc: "Create and format laboratory test reports and quality control documentation for chemical testing.",
+        url: "https://report-generator.ibrachem.com",
+        btnLabel: "Open Test Report Generator →"
+      }
+    };
+
+    function handleLogin(event) {
+      event.preventDefault();
+      const enteredId = document.getElementById("loginIdInput").value.trim();
+      const enteredPass = document.getElementById("passwordInput").value;
+      const errEl = document.getElementById("authError");
+
+      if (enteredId === PORTAL_CREDENTIALS.loginId && enteredPass === PORTAL_CREDENTIALS.password) {
+        errEl.style.display = "none";
+        sessionStorage.setItem(SESSION_KEY, enteredId);
+        unlockPortalUI(enteredId);
+      } else {
+        errEl.style.display = "block";
+      }
+    }
+
+    function unlockPortalUI(userId) {
+      document.getElementById("authGate").style.display = "none";
+      document.getElementById("mainPortal").style.display = "block";
+      document.getElementById("activeUserLabel").textContent = `User: ${userId}`;
+    }
+
+    function lockPortal() {
+      sessionStorage.removeItem(SESSION_KEY);
+      document.getElementById("loginIdInput").value = "";
+      document.getElementById("passwordInput").value = "";
+      document.getElementById("authError").style.display = "none";
+      document.getElementById("mainPortal").style.display = "none";
+      document.getElementById("authGate").style.display = "flex";
+    }
+
+    function switchMainTab(tabName) {
+      const isErp = tabName === "erp";
+      document.getElementById("mainTabErp").classList.toggle("active", isErp);
+      document.getElementById("mainTabOverview").classList.toggle("active", !isErp);
+      document.getElementById("erpSection").style.display = isErp ? "block" : "none";
+      document.getElementById("overviewSection").style.display = isErp ? "none" : "block";
+    }
+
+    function selectModule(key) {
+      const mod = MODULES_INFO[key];
+      if (!mod) return;
+
+      document.getElementById("subTabAttendance").classList.toggle("active", key === "attendance");
+      document.getElementById("subTabVerify").classList.toggle("active", key === "verify");
+      document.getElementById("subTabGenerator").classList.toggle("active", key === "generator");
+
+      document.getElementById("modTitle").textContent = mod.title;
+      document.getElementById("modDesc").textContent = mod.desc;
+      document.getElementById("modUrlText").textContent = `Destination: ${mod.url}`;
+
+      const launchBtn = document.getElementById("modLaunchBtn");
+      launchBtn.href = mod.url;
+      launchBtn.textContent = mod.btnLabel;
+    }
+
+    window.addEventListener("DOMContentLoaded", () => {
+      const savedUser = sessionStorage.getItem(SESSION_KEY);
+      if (savedUser === PORTAL_CREDENTIALS.loginId) {
+        unlockPortalUI(savedUser);
+      }
+    });
+  </script>
 </body>
 </html>
