@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shodesh Chemical Industries — Operations & ERP Portal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #eef2f7;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --primary: #1e3a8a;
+      --primary-hover: #172554;
+      --accent: #1d4ed8;
+      --accent-soft: #eff6ff;
+      --accent-border: #bfdbfe;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #dbeafe 0%, var(--bg) 260px);
+      color: var(--text);
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 18px 48px;
+    }
+    .header-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 22px 26px;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-wrap {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .brand-logo {
+      width: 62px;
+      height: 62px;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      padding: 6px;
+    }
+    .portal-tag {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--primary);
+      border: 1px solid var(--accent-border);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+      letter-spacing: 0.02em;
+    }
+    h1 {
+      margin: 0;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .top-nav {
+      margin-top: 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.04);
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .tab-link {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      text-decoration: none;
+      background: var(--surface-soft);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 16px;
+      transition: all 0.18s ease;
+    }
+    .tab-link:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(30, 58, 138, 0.1);
+    }
+    .tab-title {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .tab-org {
+      margin-top: 4px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .arrow {
+      font-size: 15px;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .section-card {
+      margin-top: 20px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 26px;
+      box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04);
+    }
+    h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .module-grid {
+      margin-top: 16px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+    }
+    .module-card {
+      border: 1px solid var(--border);
+      border-top: 3px solid var(--accent);
+      border-radius: 12px;
+      padding: 18px;
+      background: #ffffff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .module-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .module-org {
+      margin: 3px 0 10px;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+    }
+    .module-desc {
+      margin: 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .module-url {
+      margin-top: 10px;
+      font-size: 11.5px;
+      color: #64748b;
+      word-break: break-all;
+    }
+    .btn-open {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 10px 14px;
+      border-radius: 8px;
+      transition: background 0.15s;
+    }
+    .btn-open:hover {
+      background: var(--primary-hover);
+    }
+    .footer-note {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header-card">
+      <div class="brand-wrap">
+        <img src="logo.png" alt="Shodesh Chemical Industries Logo" class="brand-logo" onerror="this.style.display='none'" />
+        <div>
+          <span class="portal-tag">OPERATIONS &amp; ERP PORTAL</span>
+          <h1>Shodesh Chemical Industries</h1>
+          <p class="subtitle">174/4 Muradpur, Bandar, Narayanganj — Centralized Operational Workspace</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Top Navigation Tabs -->
+    <nav class="top-nav" aria-label="Main Portal Navigation">
+      <a class="tab-link" href="https://attendance.ibrachem.com">
+        <span class="tab-title">Attendance &amp; HR <span class="arrow">→</span></span>
+        <span class="tab-org">Shodesh Chemical Industries</span>
+      </a>
+      <a class="tab-link" href="https://verify.ibrachem.com">
+        <span class="tab-title">Report Verification <span class="arrow">→</span></span>
+        <span class="tab-org">Shodesh Chemical Industries</span>
+      </a>
+      <a class="tab-link" href="https://report-generator.ibrachem.com">
+        <span class="tab-title">Test Report Generator <span class="arrow">→</span></span>
+        <span class="tab-org">Shodesh Chemical Industries</span>
+      </a>
+    </nav>
+
+    <!-- Quick Access Module Cards -->
+    <section class="section-card">
+      <h2>Quick Access Modules</h2>
+      <p class="subtitle">Select any operational module below to launch the dedicated application directly.</p>
+
+      <div class="module-grid">
+        <div class="module-card">
+          <div>
+            <h3 class="module-title">Attendance &amp; HR</h3>
+            <div class="module-org">Shodesh Chemical Industries</div>
+            <p class="module-desc">Daily &amp; monthly attendance processing, individual attendance tracking, employee directory (Permanent &amp; Probation with auto LOS), and office staff contacts.</p>
+            <div class="module-url">https://attendance.ibrachem.com</div>
+          </div>
+          <a class="btn-open" href="https://attendance.ibrachem.com">Open Attendance &amp; HR</a>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <h3 class="module-title">Report Verification</h3>
+            <div class="module-org">Shodesh Chemical Industries</div>
+            <p class="module-desc">Verify laboratory test reports and retrieve original PDF documents using Report Number and Lab ID.</p>
+            <div class="module-url">https://verify.ibrachem.com</div>
+          </div>
+          <a class="btn-open" href="https://verify.ibrachem.com">Open Report Verification</a>
+        </div>
+
+        <div class="module-card">
+          <div>
+            <h3 class="module-title">Test Report Generator</h3>
+            <div class="module-org">Shodesh Chemical Industries</div>
+            <p class="module-desc">Generate structured laboratory test reports and quality control documentation for chemical testing.</p>
+            <div class="module-url">https://report-generator.ibrachem.com</div>
+          </div>
+          <a class="btn-open" href="https://report-generator.ibrachem.com">Open Test Report Generator</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="footer-note">
+      Shodesh Chemical Industries — Operational Portal Gateway
+    </div>
+  </div>
+</body>
+</html>
